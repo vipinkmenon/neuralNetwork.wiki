@@ -51,6 +51,7 @@ The user should create a structure variable and use the `init_multi_i2c_master()
 | `writeRegI2C()`|`multi_i2c_master* instancePntr,int Group,int RegAddress,int Data`|group-0 control register|
 | `readRegI2C()`|`multi_i2c_master* instancePntr,int Group,int RegAddress`|group-0 read data registers|
 | `readI2CData()`  |`multi_i2c_master* instancePntr,int Group,int masterNumber`|group-1 address register|
+| <td colspan=3> Following APIs can be used only if the I2C master interfaced with MMI2CC is Intel's Avalon I2C master controller
 | `enableI2C()`  |`multi_i2c_master* instancePntr,int Group`|group-1 write data register|
 | `disableI2C()`  |`multi_i2c_master* instancePntr,int Group`|group-1 control register|
 | `setI2CSpeed()`|multi_i2c_master* instancePntr,int Group,int I2C_Speed|group-0 write data register|

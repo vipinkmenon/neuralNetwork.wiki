@@ -36,6 +36,11 @@ Then it writes 0x1 to the control register (slv_reg2 for group-0 and slav_reg18 
 To initialize a read transaction to the I2C master IPs, the software first writes the avalon register address of the I2C master to the MMI2CC IP (slv_reg0 for group-0 and slav_reg16 for group-1). It writes 0x0 to the control register (slv_reg2 for group-0 and slav_reg18 for group-1). As soon as the control register is configured, MMI2CC initalizes an avalon read operation and concurrently latches the data read from the I2C masters in its internal registers (slv_reg3 to slv_reg14 for group-0 and slv_reg19 to slv_reg30 for group-1). The software driver can later read these slave registers.
 
 ## Software Driver APIs
+The hardware device is abstracted in the user space driver of MMI2CC as a structure
+`typedef struct multi_i2c_master{
+	int BaseAddress;
+	void* virtualAddress;
+}multi_i2c_master;`
 
 | API| Parameters | Function |
 | ------------| -------|----------|

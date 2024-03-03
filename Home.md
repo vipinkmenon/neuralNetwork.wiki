@@ -47,13 +47,13 @@ The user should create a structure variable and use the `init_multi_i2c_master()
 
 | API| Parameters | Function |
 | ------------| -------|----------|
-| `init_multi_i2c_master()`  |`multi_i2c_master* instancePntr,int BaseAddress`|Initializes the MMCI2CC structure. User should provide a pointer to the MMCI2CC structure and the BaseAddress obtained from system design software|
-| `writeRegI2C()`|`multi_i2c_master* instancePntr,int Group,int RegAddress,int Data`|group-0 control register|
-| `readRegI2C()`|`multi_i2c_master* instancePntr,int Group,int RegAddress`|group-0 read data registers|
-| `readI2CData()`  |`multi_i2c_master* instancePntr,int Group,int masterNumber`|group-1 address register|
-| <td colspan=3> Following APIs can be used only if the I2C master interfaced with MMI2CC is Intel's Avalon I2C master controller
-| `enableI2C()`  |`multi_i2c_master* instancePntr,int Group`|group-1 write data register|
-| `disableI2C()`  |`multi_i2c_master* instancePntr,int Group`|group-1 control register|
-| `setI2CSpeed()`|multi_i2c_master* instancePntr,int Group,int I2C_Speed|group-0 write data register|
-| `EnableInterrupt()`|`multi_i2c_master* instancePntr,int Group,int intrMask`|group-0 write data register|
-| `clearInterrupt()`|`multi_i2c_master* instancePntr,int Group,int intrMask`|group-0 write data register|
+| `init_multi_i2c_master()`  |`multi_i2c_master* instancePntr` <br> `int BaseAddress`|Initializes the MMCI2CC structure. <br> User should provide a pointer to the MMCI2CC structure <br> and the BaseAddress obtained from system design software|
+| `writeRegI2C()`|`multi_i2c_master* instancePntr`<br> `int Group`<br>`int RegAddress` <br>`int Data`||
+| `readRegI2C()`|`multi_i2c_master* instancePntr`<br> `int Group`<br>`int RegAddress`||
+| `readI2CData()`  |`multi_i2c_master* instancePntr`<br>`int Group`<br>`int masterNumber`||
+|| **Following APIs can be used only if the I2C master interfaced with MMI2CC is Intel's Avalon I2C master controller**||
+| `enableI2C()`  |`multi_i2c_master* instancePntr`<br>`int Group` ||
+| `disableI2C()`  |`multi_i2c_master* instancePntr`<br>`int Group`||
+| `setI2CSpeed()`|`multi_i2c_master* instancePntr`<br>`int Group`,`int I2C_Speed`||
+| `EnableInterrupt()`|`multi_i2c_master* instancePntr`<br>`int Group`, `int intrMask`||
+| `clearInterrupt()`|`multi_i2c_master* instancePntr`<br>`int Group` <br> `int intrMask`||

@@ -37,19 +37,22 @@ To initialize a read transaction to the I2C master IPs, the software first write
 
 ## Software Driver APIs
 The hardware device is abstracted in the user space driver of MMI2CC as a structure
-`typedef struct multi_i2c_master{
+```
+typedef struct multi_i2c_master{
 	int BaseAddress;
 	void* virtualAddress;
-}multi_i2c_master;`
+}multi_i2c_master;
+```
+The user should create a structure variable and use the `init_multi_i2c_master()` function to initialize it. The _BaseAddress_ of the IP should be obtained from the system design software (such as Quartus Platform Designer).
 
 | API| Parameters | Function |
 | ------------| -------|----------|
-| `init_multi_i2c_master()`  |0|group-0 address register|
-| `writeRegI2C()`|8|group-0 control register|
-| `readRegI2C()`|12 to 56|group-0 read data registers|
-| `readI2CData()`  |64|group-1 address register|
-| `enableI2C()`  |68|group-1 write data register|
-| `disableI2C()`  |72|group-1 control register|
-| `setI2CSpeed()`|4|group-0 write data register|
-| `EnableInterrupt()`|4|group-0 write data register|
-| `clearInterrupt()`|4|group-0 write data register|
+| `init_multi_i2c_master()`  |`multi_i2c_master* instancePntr,int BaseAddress`|Initializes the MMCI2CC structure. User should provide a pointer to the MMCI2CC structure and the BaseAddress obtained from system design software|
+| `writeRegI2C()`|`multi_i2c_master* instancePntr,int Group,int RegAddress,int Data`|group-0 control register|
+| `readRegI2C()`|`multi_i2c_master* instancePntr,int Group,int RegAddress`|group-0 read data registers|
+| `readI2CData()`  |`multi_i2c_master* instancePntr,int Group,int masterNumber`|group-1 address register|
+| `enableI2C()`  |`multi_i2c_master* instancePntr,int Group`|group-1 write data register|
+| `disableI2C()`  |`multi_i2c_master* instancePntr,int Group`|group-1 control register|
+| `setI2CSpeed()`|multi_i2c_master* instancePntr,int Group,int I2C_Speed|group-0 write data register|
+| `EnableInterrupt()`|`multi_i2c_master* instancePntr,int Group,int intrMask`|group-0 write data register|
+| `clearInterrupt()`|`multi_i2c_master* instancePntr,int Group,int intrMask`|group-0 write data register|

@@ -39,12 +39,12 @@ To initialize a read transaction to the I2C master IPs, the software first write
 
 | API| Parameters | Function |
 | ------------| -------|----------|
-| init_multi_i2c_master()  |0|group-0 address register|
-| writeRegI2C()|8|group-0 control register|
-| readRegI2C()|12 to 56|group-0 read data registers|
-| readI2CData()  |64|group-1 address register|
-| enableI2C()  |68|group-1 write data register|
-| disableI2C()  |72|group-1 control register|
-| setI2CSpeed()|4|group-0 write data register|
-| EnableInterrupt()|4|group-0 write data register|
-| clearInterrupt()|4|group-0 write data register|
+| `init_multi_i2c_master()`  |0|group-0 address register|
+| `writeRegI2C()`|8|group-0 control register|
+| `readRegI2C()`|12 to 56|group-0 read data registers|
+| `readI2CData()`  |64|group-1 address register|
+| `enableI2C()`  |68|group-1 write data register|
+| `disableI2C()`  |72|group-1 control register|
+| `setI2CSpeed()`|4|group-0 write data register|
+| `EnableInterrupt()`|4|group-0 write data register|
+| `clearInterrupt()`|4|group-0 write data register|
